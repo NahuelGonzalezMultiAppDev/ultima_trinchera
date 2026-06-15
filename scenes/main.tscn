@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3 uid="uid://ytaxld5kqa8e"]
+
+[ext_resource type="Script" uid="uid://b01fjkdpm31cw" path="res://scripts/main.gd" id="1_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://d0hfaqfj2lpgu" path="res://scenes/player.tscn" id="1_o5qli"]
+[ext_resource type="Texture2D" uid="uid://besdy6dbqu7ew" path="res://assets/sprites/piso_bosque.png" id="2_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://b5iy5nyq2k3c4" path="res://scenes/zombie.tscn" id="3_sugp2"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_jyhfs")
+zombie_scene = ExtResource("3_sugp2")
+
+[node name="Piso" type="Sprite2D" parent="."]
+z_index = -10
+texture_repeat = 2
+position = Vector2(-5, 5)
+texture = ExtResource("2_0wfyh")
+region_enabled = true
+region_rect = Rect2(-2000, -2000, 4000, 4000)
+
+[node name="Zombie" parent="." instance=ExtResource("3_sugp2")]
+position = Vector2(269, 286)
+
+[node name="Player" parent="." instance=ExtResource("1_o5qli")]
+position = Vector2(774, 303)
+scale = Vector2(0.8, 0.8)
+collision_mask = 0
